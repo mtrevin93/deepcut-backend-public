@@ -1,0 +1,490 @@
+{
+  "info": {
+    "name": "DeepCuts Backend API",
+    "description": "API collection for DeepCuts AI - Spotify Music Assistant",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://deepcut-backend-git-main-deep-cuts.vercel.app",
+      "type": "string"
+    },
+    {
+      "key": "spotifyToken",
+      "value": "",
+      "type": "string",
+      "description": "Spotify access token for authenticated requests"
+    },
+    {
+      "key": "sessionId",
+      "value": "test-session",
+      "type": "string",
+      "description": "Session ID for chat conversations"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get Spotify Client ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/spotify/client-id",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "spotify", "client-id"]
+            },
+            "description": "Get the Spotify client ID needed for frontend authentication"
+          },
+          "response": []
+        },
+        {
+          "name": "Exchange Code for Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"AQC...\",\n  \"codeVerifier\": \"dBjftJeZ4CVP-mB92K27uhbUJU1p1r2Wwygsg...\",\n  \"redirectUri\": \"http://127.0.0.1:3000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/spotify/token",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "spotify", "token"]
+            },
+            "description": "Exchange authorization code for access token using PKCE flow"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Chat & AI",
+      "item": [
+        {
+          "name": "Send Chat Message (Basic)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What's the weather like in New York?\",\n  \"sessionId\": \"{{sessionId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Send a basic chat message without Spotify authentication"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Chat Message (With Spotify)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What's currently playing on Spotify?\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Send a chat message with Spotify authentication for music-related queries"
+          },
+          "response": []
+        },
+        {
+          "name": "Search for Songs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Search for Bohemian Rhapsody by Queen\",\n  \"sessionId\": \"{{sessionId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Search for songs using the AI chat interface"
+          },
+          "response": []
+        },
+        {
+          "name": "Play Music",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Play Shape of You by Ed Sheeran\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Play a specific song through Spotify"
+          },
+          "response": []
+        },
+        {
+          "name": "Control Playback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Pause the music\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Control music playback (play, pause, skip, etc.)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Create a playlist called 'My Workout Mix' with description 'High energy songs for working out'\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Create a new Spotify playlist"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Playlists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Show me my Spotify playlists\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Get user's Spotify playlists"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current Playback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What's currently playing?\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Get information about currently playing track"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Spotify Devices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Show me my Spotify devices\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Get available Spotify devices"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Artists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Search for The Beatles\",\n  \"sessionId\": \"{{sessionId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Search for artists on Spotify"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Albums",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Search for Abbey Road album\",\n  \"sessionId\": \"{{sessionId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Search for albums on Spotify"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Show me my Spotify profile\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Get user's Spotify profile information"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Top Tracks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Show me my top tracks\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Get user's top tracks"
+          },
+          "response": []
+        },
+        {
+          "name": "Volume Control",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Set volume to 50%\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Control Spotify volume"
+          },
+          "response": []
+        },
+        {
+          "name": "Shuffle Control",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Turn on shuffle\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Control shuffle mode"
+          },
+          "response": []
+        },
+        {
+          "name": "Repeat Control",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Turn on repeat for current track\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"spotifyToken\": \"{{spotifyToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat"]
+            },
+            "description": "Control repeat mode"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Root Endpoint",
+      "item": [
+        {
+          "name": "Root Redirect",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Root endpoint that redirects to frontend"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-generate session ID if not set",
+          "if (!pm.collectionVariables.get('sessionId')) {",
+          "    pm.collectionVariables.set('sessionId', 'session-' + Date.now());",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-extract Spotify token from token exchange response",
+          "if (pm.response.json() && pm.response.json().access_token) {",
+          "    pm.collectionVariables.set('spotifyToken', pm.response.json().access_token);",
+          "    console.log('Spotify token saved to collection variable');",
+          "}"
+        ]
+      }
+    }
+  ]
+}
